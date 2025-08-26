@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
+import com.bumptech.glide.load.resource.bitmap.CenterInside
 import com.bumptech.glide.request.RequestOptions
 import com.example.onlineshoppingfb.R
 import com.example.onlineshoppingfb.model.SliderModel
@@ -16,14 +17,11 @@ import com.example.onlineshoppingfb.model.SliderModel
 class SliderAdapter(
     private var sliderItems: List<SliderModel>,
     private val viewPager2: ViewPager2
-)
-    : RecyclerView.Adapter<SliderAdapter.SliderViewHolder>() {
+) : RecyclerView.Adapter<SliderAdapter.SliderViewHolder>() {
 
-        private lateinit var context: Context
-
-
+    private lateinit var context: Context
     private val runnable = Runnable {
-        sliderItems=sliderItems
+        sliderItems = sliderItems
         notifyDataSetChanged()
     }
 
@@ -33,40 +31,38 @@ class SliderAdapter(
         viewType: Int,
     ): SliderViewHolder {
 
-        context=parent.context
-        val view=
-            LayoutInflater.from(parent.context).inflate(R.layout.slider_item_container,parent,false)
+        context = parent.context
+        val view =
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.slider_item_container, parent, false)
         return SliderViewHolder(view)
-
 
 
     }
 
     override fun onBindViewHolder(holder: SliderViewHolder, position: Int) {
 
-        holder.setImage(sliderItems[position],context)
-        if (position==sliderItems.size-1){
+        holder.setImage(sliderItems[position], context)
+        if (position == sliderItems.size - 1) {
             viewPager2.post(runnable)
         }
 
     }
 
     override fun getItemCount(): Int = sliderItems.size
-    class SliderViewHolder (itemView: View) : RecyclerView.ViewHolder(itemView){
+    class SliderViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
-        private val imageView: ImageView =itemView.findViewById(R.id.imageSlide)
-        fun setImage(sliderModel: SliderModel, context: Context){
+        private val imageView: ImageView = itemView.findViewById(R.id.imageSlide)
+        fun setImage(sliderItems: SliderModel, context: Context) {
 
 
-            val requestOptions= RequestOptions().transforms(CenterCrop())
+            val requestOptions = RequestOptions().transforms(CenterInside())
             Glide.with(context)
-                .load(sliderModel.url)
+                .load(sliderItems.url)
                 .apply(requestOptions)
                 .into(imageView)
 
         }
-
-
 
 
     }
